@@ -353,33 +353,20 @@ html.dark .idet-toggle:hover { color: #C88A41; }
 <section class="process-section">
   <div class="process-inner">
     <div class="process-intro">
-      <h2>Your Project, Start to Finish</h2>
-      <p>Tekton Trades is a one-man shop. Jake handles every project personally &mdash; from the first conversation to the final walkthrough. Here&rsquo;s what that process looks like.</p>
+      <h2>{{ .Params.intro_title }}</h2>
+      <p>{{ .Params.intro }}</p>
     </div>
 
     <div class="process-timeline-wrap">
       <div class="process-timeline" id="processTimeline">
 
-        {{ $phases := slice
-          (dict "num" "1"  "title" "Inquiry"                "timing" "1–2 weeks"                      "desc" "You reach out, we establish communication, and Jake begins gathering information to start your estimate."                                                                   "payment" false)
-          (dict "num" "2"  "title" "Rough Estimate"         "timing" "End of inquiry"                  "desc" "A ballpark figure before the site visit. Intentionally conservative — real scope follows after we see the space."                                                         "payment" false)
-          (dict "num" "3"  "title" "Site Visit"             "timing" "Scheduled after rough estimate"  "desc" "Jake visits, takes measurements, walks through decisions with you, and establishes full project scope."                                                                    "payment" false)
-          (dict "num" "4"  "title" "Polished Estimate"      "timing" "Within 1 week of site visit"     "desc" "A detailed, accurate estimate reflecting real scope. Materials, labor, and all specifics accounted for."                                                                  "payment" false)
-          (dict "num" "5"  "title" "Final Requests"         "timing" "1–2 weeks"                       "desc" "Options are explored, pricing refined, and final decisions made. This is where the project takes its final shape."                                                        "payment" false)
-          (dict "num" "6"  "title" "Contract &amp; Quote"   "timing" "~1 week"                         "desc" "The quote document accompanies your contract as an enclosure — full scope, Tekton's terms, and your complete payment schedule."                                           "payment" false)
-          (dict "num" "7"  "title" "Scheduling Deposit"     "timing" "10% down"                        "desc" "Secures your place in Jake's queue. Work begins planning your lead time."                                                                                                "payment" true)
-          (dict "num" "8"  "title" "Lead Time"              "timing" "2–8 weeks"                       "desc" "Jake clears current jobs ahead of yours. Materials are planned and sourced."                                                                                             "payment" false)
-          (dict "num" "9"  "title" "Materials Deposit"      "timing" "2–3 weeks from install"          "desc" "Materials are ordered and fabrication begins. Your project is actively in production."                                                                                    "payment" true)
-          (dict "num" "10" "title" "Installation"           "timing" "2–5 days on site"                "desc" "Jake and crew are on site. Duration depends on project size and home access."                                                                                            "payment" false)
-          (dict "num" "11" "title" "Substantial Completion" "timing" "Major work complete"             "desc" "Third payment due when primary scope is complete, before final punch list items."                                                                                        "payment" true)
-          (dict "num" "12" "title" "Final Walkthrough"      "timing" "Last install day"                "desc" "Jake walks through every detail with you. Final 10% due. Warranty items noted and scheduled."                                                                            "payment" true)
-        }}
+        {{/* Copy lives in content/english/process/_index.md (front matter: intro_title, intro, phases) */}}
 
-        {{ range $i, $p := $phases }}
-        <div class="process-phase{{ if $p.payment }} payment{{ end }}" id="phase-{{ $p.num }}"
-             onclick="togglePhase('{{ $p.num }}')">
+        {{ range $i, $p := .Params.phases }}{{ $num := add $i 1 }}
+        <div class="process-phase{{ if $p.payment }} payment{{ end }}" id="phase-{{ $num }}"
+             onclick="togglePhase('{{ $num }}')">
           <div class="phase-node">
-            <span class="phase-num">{{ $p.num }}</span>
+            <span class="phase-num">{{ $num }}</span>
             {{ if $p.payment }}<span class="phase-node-label">$</span>{{ end }}
           </div>
           <div class="phase-content">
@@ -391,7 +378,7 @@ html.dark .idet-toggle:hover { color: #C88A41; }
               <p class="phase-timing">{{ $p.timing | safeHTML }}</p>
             </div>
             <div class="phase-body">
-              <button class="phase-close" onclick="closePhase(event, '{{ $p.num }}')">&times;</button>
+              <button class="phase-close" onclick="closePhase(event, '{{ $num }}')">&times;</button>
               {{ $p.desc | safeHTML }}
             </div>
           </div>
@@ -431,22 +418,8 @@ html.dark .idet-toggle:hover { color: #C88A41; }
 
 <script>
 // Phase data for card display
-var phaseData = {
-  '1':  { title: 'Inquiry',                timing: '1–2 weeks',                    desc: 'You reach out, we establish communication, and Jake begins gathering information to start your estimate.',                                                                  payment: false },
-  '2':  { title: 'Rough Estimate',         timing: 'End of inquiry',                  desc: 'A ballpark figure before the site visit. Intentionally conservative — real scope follows after we see the space.',                                                        payment: false },
-  '3':  { title: 'Site Visit',             timing: 'Scheduled after rough estimate',  desc: 'Jake visits, takes measurements, walks through decisions with you, and establishes full project scope.',                                                                   payment: false },
-  '4':  { title: 'Polished Estimate',      timing: 'Within 1 week of site visit',     desc: 'A detailed, accurate estimate reflecting real scope. Materials, labor, and all specifics accounted for.',                                                                 payment: false },
-  '5':  { title: 'Final Requests',         timing: '1–2 weeks',                    desc: 'Options are explored, pricing refined, and final decisions made. This is where the project takes its final shape.',                                                       payment: false },
-  '6':  { title: 'Contract & Quote',       timing: '~1 week',                         desc: 'The quote document accompanies your contract as an enclosure — full scope, Tekton’s terms, and your complete payment schedule.',                                  payment: false },
-  '7':  { title: 'Scheduling Deposit',     timing: '10% down',                        desc: 'Secures your place in Jake’s queue. Work begins planning your lead time.',                                                                                             payment: true  },
-  '8':  { title: 'Lead Time',              timing: '2–8 weeks',                    desc: 'Jake clears current jobs ahead of yours. Materials are planned and sourced.',                                                                                            payment: false },
-  '9':  { title: 'Materials Deposit',      timing: '2–3 weeks from install',       desc: 'Materials are ordered and fabrication begins. Your project is actively in production.',                                                                                   payment: true  },
-  '10': { title: 'Installation',           timing: '2–5 days on site',             desc: 'Jake and crew are on site. Duration depends on project size and home access.',                                                                                           payment: false },
-  '11': { title: 'Substantial Completion', timing: 'Major work complete', payment: true,
-    desc: 'The third payment milestone. Substantial Completion is reached when all of the following are true: the built-in is installed plumb, level, and permanently fastened; all doors and drawers operate as intended; all electrical components are functional; all specified components are present; and the structure is sound with no racking or movement.\n\nMinor punch list items — touch-up paint, final caulking, hardware adjustments — do not prevent Substantial Completion from being declared.\n\nTekton will send written notice when this milestone is reached. You have 2 business days to dispute in writing with specific itemized objections. If no dispute is received, Substantial Completion is confirmed and payment is due within 3 business days. Your warranty period begins on this date.'
-  },
-  '12': { title: 'Final Walkthrough',      timing: 'Last install day',                desc: 'Jake walks through every detail with you. Final 10% due. Warranty items noted and scheduled.',                                                                             payment: true  }
-};
+var phaseData = {};
+{{ .Params.phases | jsonify | safeJS }}.forEach(function(p, i) { phaseData[String(i + 1)] = p; });
 
 function togglePhase(num) {
   var phase = phaseData[num];
