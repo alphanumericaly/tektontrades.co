@@ -25,4 +25,4 @@ Everything stays local — recordings are processed on our equipment, not upload
 
 ## Consent
 
-Florida law requires your informed consent to record, and you can revoke it at any time. Just let us know.
+Florida law requires your informed consent to record, and you can revoke it at any time. If you do, Tekton Trades will remove and delete all full transcripts and audio files linked to the client. Summaries will also be deleted from disk, but may persist in backups until they are overwritten. Consent revocation is irreversible.

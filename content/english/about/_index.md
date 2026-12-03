@@ -14,7 +14,7 @@ Tekton Trades Inc. is built on the desire to create value in your space while re
 
 {{< image src="images/owners/jake.jpg" caption="" alt="alter-text" height="" width="" position="center" command="fill" option="q100" class="img-fluid" title="owner"  webp="false" >}}
 
-Jake is a new father to a young son, a husband to Tektons co-owner Mikal, and otherwise a reasonably good guy. He's got 12 chickens and live in Jacksonville, Florida. He decided to start his own business because he loves to build. Imagine that? The guy you're looking to hire to build, wanted to build his own _thing_. 
+Jake is a new father to two young sons, a husband to Tektons co-owner Mikal, and otherwise a reasonably good guy. He's got 12 chickens and live in Jacksonville, Florida. He decided to start his own business because he loves to build. Imagine that? The guy you're looking to hire to build, wanted to build his own _thing_. 
 
 Along the way, he wanted his building hobby to be cleaner, to be stronger. He's got a perfectionists desire for what he's doing to be the best. It's rough, and he often feels in over his head when he begins, but he has to do it the hard way. Mortise and tenons, dovetails, half laps and bridal joints all stand out to him as some of the best ways to join wood together, for the strongest and longest lasting joints. So, that's what he does. That's what you'll get from him. 
 
@@ -25,4 +25,3 @@ Your home is one of your most precious places here on Earth, or at least that's 
 <hr>
 
 ### Lets get to work
-
